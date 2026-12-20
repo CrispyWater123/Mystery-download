@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: black;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button {
+    padding: 15px 35px;
+    background: white;
+    color: black;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<button id="download">CLICK</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<script>
+document.getElementById("download").onclick = async () => {
+    const zip = new JSZip();
+
+    const response = await fetch("15557.png");
+    const image = await response.blob();
+
+    for (let i = 1; i <= 50; i++) {
+        zip.file(`FBI_${i}.png`, image);
+    }
+
+    const result = await zip.generateAsync({
+        type: "blob"
+    });
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(result);
+    link.download = "FBI.zip";
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+};
+</script>
+
+</body>
+</html>
